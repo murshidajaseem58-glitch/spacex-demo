@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <style>
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+/* Navbar */
+.spacex-navbar {
+    width: 100%;
+    height: 122px;
+    background: #000;
+    padding: 0;
+}
+
+/* Logo */
+.spacex-logo {
+    color: #fff !important;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-right: 45px;
+    position: relative;
+}
+
+.logo-mark {
+    display: inline-block;
+    font-size: 25px;
+    font-weight: 300;
+    transform: skew(-35deg);
+    margin-left: -3px;
+}
+
+/* Main Menu */
+.main-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.spacex-navbar .nav-link {
+    color: #fff !important;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 10px 0 !important;
+    transition: 0.3s;
+}
+
+.spacex-navbar .nav-link:hover {
+    color: #999 !important;
+}
+
+/* Right Menu */
+.right-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.right-menu .nav-link {
+    color: #888 !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.right-menu .cart-link {
+    color: #fff !important;
+    font-size: 17px;
+}
+
+/* Mobile Responsive */
+.navbar-toggler {
+    border: 1px solid #fff;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+@media (max-width: 991px) {
+
+    .spacex-navbar {
+        height: auto;
+        min-height: 85px;
+    }
+
+    .navbar-collapse {
+        background: #000;
+        padding: 20px 10px;
+    }
+
+    .main-menu,
+    .right-menu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .spacex-logo {
+        font-size: 22px;
+        margin-right: 0;
+    }
+}
+.trending-heading {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 70px;
+    margin-bottom: 90px;
+}
+.trending-section {
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+           
+        }
+
+        .trending-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 18px 35px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .trending-btn:hover {
+            background: #333;
+            color: #fff;
+        }
+
+       
+        .product-section {
+            padding: 37px 3.3%;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 575px;
+            object-fit: cover;
+            background: #edeef2;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .product-img {
+                height: auto;
+            }
+
+            .product-section {
+                padding: 20px 15px;
+            }
+        }
+
+/* FOOTER SECTION */
+
+.footer-section {
+    width: 100%;
+    height: 450px;
+    background-color: black;
+    position: relative;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding-top: 96px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.footer-links a:first-child {
+    color: #999;
+}
+
+.copyright {
+    position: absolute;
+    bottom: 58px;
+    left: 5.25%;
+    color: #999;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .product-details {
+        left: 5%;
+    }
+
+    .footer-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 80px 15px 0;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .copyright {
+        left: 5%;
+    }
+
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg spacex-navbar">
+    <div class="container-fluid px-4 px-lg-5">
+
+        <!-- Logo -->
+        <a class="navbar-brand spacex-logo" href="#">
+            SPACEX<span class="logo-mark">╱</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav main-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">MEN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">WOMEN</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">KIDS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">ACCESSORIES</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">FLIGHT SHIRTS</a>
+                </li>
+            </ul>
+
+            <!-- Right Menu -->
+            <ul class="navbar-nav ms-auto right-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">ACCOUNT</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">SEARCH</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cart-link" href="#">
+                        CART (0)
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<img src="IMAGES/main img.webp" class="img-fluid" alt="...">
+
+
+<div class="container-fluid">
+    <h2 class="trending-heading">TRENDING</h2>
+</div>
+
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img1.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        UNISEX STARSHIELD T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img2.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        UNISEX STARSHIELD HOODIE
+                    </h5>
+
+                    <p class="product-price">$80.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img3.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        UNISEX STARFALL T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img4.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        STARSHIELD BANDANA
+                    </h5>
+
+                    <p class="product-price">$16.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img5.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        WOMEN'S STARSHIELD T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img6.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        UNISEX STARSHIP MILESTONE FIRST ORBITAL <br>
+                        FLIGHT T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img7.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        STARSHIP MILESTONE FIRST ORBITAL FLIGHT <br>
+                        MISSION PATCH
+                    </h5>
+
+                    <p class="product-price">$15.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img8.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        PREMIUM UNISEX YOU ARE HERE MARS T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img9.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM UNISEX YOU ARE HERE MOON T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img10.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM UNISEX YOU ARE HERE MARS PULLOVER
+                        HOODIE
+                    </h5>
+
+                    <p class="product-price">$80.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img11.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        PREMIUM UNISEX YOU ARE HERE MOON PULLOVER 
+                        HOODIE
+                    </h5>
+
+                    <p class="product-price">$80.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img12.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM WOMEN'S YOU ARE HERE MARS T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img13.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM WOMEN'S YOU ARE HERE MOON T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img14.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        PREMIUM WOMEN'S YOPU ARE HER MARS 1/2 ZIP <Br>
+                        HOODIE</Br>
+                    </h5>
+
+                    <p class="product-price">$80.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img15.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM WOMEN'S YOU ARE HERE MOON <Br>
+                        CREWNECK SWEATSHIRT</Br>
+                    </h5>
+
+                    <p class="product-price">$80.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img16.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        YOU ARE HERE MARS HAT
+                    </h5>
+
+                    <p class="product-price">$40.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img17.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                         YOU ARE HERE MARS HAT
+                    </h5>
+
+                    <p class="product-price">$40.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img18.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        SUPER HEAVY CHROME MODEL
+                    </h5>
+
+                    <p class="product-price">$499.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img19.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        STARSHIP CHROME MODEL
+                    </h5>
+
+                    <p class="product-price">$300.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img20.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        HOTSTAGE|BOOSTER UPGRADE KIT
+                    </h5>
+
+                    <p class="product-price">$125.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img21.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        STARSHIP 2026 YEARLY MISSION PATCH
+                    </h5>
+
+                    <p class="product-price">$15.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/img22.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        STARSHIP MAGNETIC BUILDING TILES
+                    </h5>
+
+                    <p class="product-price">$60.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img23.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                        UNISEX STARSHIP MILESTONE STRALINK V3 
+                        CEPLOYMENT T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/img24.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                         STARSHIP MILESTONE STRALINK V3 DEPLOYEMENT
+                         MISSION PATCH
+                    </h5>
+
+                    <p class="product-price">$15.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/png1.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                        UNISEX STARSHIP SCHEMATIC T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/png2.webp" class="product-img" alt="Starshield Hoodie">
+
+                    <h5 class="product-title">
+                         WOMEN'S STARSHIP SCHEMATIC T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="images/png3.webp" class="product-img" alt="Starfall T-Shirt">
+
+                    <h5 class="product-title">
+                        PREMIUM UNISEX SPACEX KARDASHEV SCALE 
+                        T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <div class="container-fluid">
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-4 col-md-6 col-12">
+                <div class="product-card">
+                    <img src="IMAGES/png4.webp" class="product-img" alt="Starshield T-Shirt">
+
+                    <h5 class="product-title">
+                       PREMIUM UNISEX SPCX LIFTOFF T-SHIRT
+                    </h5>
+
+                    <p class="product-price">$45.00</p>
+                </div>
+            </div>
+
+        <!-- Trending Button Section -->
+    <section class="trending-section">
+        <button class="btn trending-btn">
+            VIEW ALL TRENDING
+        </button>
+    </section>
+<!-- FOOTER SECTION -->
+<footer class="footer-section">
+
+    <div class="footer-links">
+        <a href="#">FAQs</a>
+        <a href="#">Search</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="copyright">
+        © SPACEX STORE
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
